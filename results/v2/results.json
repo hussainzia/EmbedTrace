@@ -1,0 +1,2662 @@
+{
+  "config": {
+    "trials_per_class": 500,
+    "sweep_trials": 200,
+    "seed_start": 10000,
+    "classes": [
+      "healthy",
+      "power_dip",
+      "unknown_reset",
+      "uart_error",
+      "spi_corruption",
+      "i2c_nack",
+      "firmware_stall",
+      "missing_clock",
+      "gpio_glitch",
+      "timing_error",
+      "simultaneous"
+    ],
+    "budget": 64,
+    "pre": 16,
+    "tick_hz": 1000,
+    "trace_ticks": 1024,
+    "noise": "nominal",
+    "note": "synthetic data only; no hardware measurements"
+  },
+  "main": {
+    "continuous": {
+      "trials": 5500,
+      "exact_match": 0.9281818181818182,
+      "exact_ci": [
+        0.9210552713919311,
+        0.9347106358245847
+      ],
+      "detection_rate": 0.9614,
+      "false_alarm_rate": 0.004,
+      "macro_precision": 0.975497403281878,
+      "macro_recall": 0.9356748631806214,
+      "macro_f1": 0.951069390609655,
+      "bytes_allocated": 8192,
+      "bytes_used_mean": 8192.0,
+      "latency_median": null,
+      "latency_p95": null,
+      "latency_n": 0
+    },
+    "periodic_raw": {
+      "trials": 5500,
+      "exact_match": 0.22272727272727272,
+      "exact_ci": [
+        0.21192660025026608,
+        0.2339150097263001
+      ],
+      "detection_rate": 0.1812,
+      "false_alarm_rate": 0.0,
+      "macro_precision": 0.4904214559386973,
+      "macro_recall": 0.1589020049839754,
+      "macro_f1": 0.19627744705974054,
+      "bytes_allocated": 512,
+      "bytes_used_mean": 512.0,
+      "latency_median": null,
+      "latency_p95": null,
+      "latency_n": 0
+    },
+    "periodic_latched": {
+      "trials": 5500,
+      "exact_match": 0.7061818181818181,
+      "exact_ci": [
+        0.6940027493688957,
+        0.718073063278038
+      ],
+      "detection_rate": 0.7536,
+      "false_alarm_rate": 0.002,
+      "macro_precision": 0.7562049693114125,
+      "macro_recall": 0.7098644565034952,
+      "macro_f1": 0.7278724678125359,
+      "bytes_allocated": 512,
+      "bytes_used_mean": 512.0,
+      "latency_median": null,
+      "latency_p95": null,
+      "latency_n": 0
+    },
+    "event_only": {
+      "trials": 5500,
+      "exact_match": 0.6969090909090909,
+      "exact_ci": [
+        0.684628666570453,
+        0.7089146359838939
+      ],
+      "detection_rate": 0.7422,
+      "false_alarm_rate": 0.004,
+      "macro_precision": 0.7570388788809647,
+      "macro_recall": 0.7004369624526074,
+      "macro_f1": 0.7234309013213971,
+      "bytes_allocated": 512,
+      "bytes_used_mean": 53.90981818181818,
+      "latency_median": 9,
+      "latency_p95": 52,
+      "latency_n": 3895
+    },
+    "event_triggered": {
+      "trials": 5500,
+      "exact_match": 0.8752727272727273,
+      "exact_ci": [
+        0.8662776418345949,
+        0.8837439430889248
+      ],
+      "detection_rate": 0.9356,
+      "false_alarm_rate": 0.002,
+      "macro_precision": 0.9817546369304809,
+      "macro_recall": 0.8750615506540662,
+      "macro_f1": 0.9167978914139662,
+      "bytes_allocated": 512,
+      "bytes_used_mean": 441.3090909090909,
+      "latency_median": 9,
+      "latency_p95": 67,
+      "latency_n": 4651
+    }
+  },
+  "main_per_label": {
+    "continuous": {
+      "power_dip": {
+        "tp": 598,
+        "fp": 0,
+        "fn": 27,
+        "precision": 1.0,
+        "recall": 0.9568,
+        "f1": 0.9779231398201145
+      },
+      "unknown_reset": {
+        "tp": 500,
+        "fp": 89,
+        "fn": 0,
+        "precision": 0.8488964346349746,
+        "recall": 1.0,
+        "f1": 0.9182736455463728
+      },
+      "uart_error": {
+        "tp": 487,
+        "fp": 3,
+        "fn": 138,
+        "precision": 0.9938775510204082,
+        "recall": 0.7792,
+        "f1": 0.873542600896861
+      },
+      "spi_corruption": {
+        "tp": 437,
+        "fp": 6,
+        "fn": 170,
+        "precision": 0.9864559819413092,
+        "recall": 0.7199341021416804,
+        "f1": 0.8323809523809523
+      },
+      "i2c_nack": {
+        "tp": 615,
+        "fp": 9,
+        "fn": 11,
+        "precision": 0.9855769230769231,
+        "recall": 0.9824281150159745,
+        "f1": 0.9840000000000001
+      },
+      "firmware_stall": {
+        "tp": 626,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing_clock": {
+        "tp": 618,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "gpio_glitch": {
+        "tp": 628,
+        "fp": 23,
+        "fn": 6,
+        "precision": 0.9646697388632872,
+        "recall": 0.9905362776025236,
+        "f1": 0.9774319066147859
+      },
+      "timing_error": {
+        "tp": 634,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.9921752738654147,
+        "f1": 0.9960722702278083
+      }
+    },
+    "periodic_raw": {
+      "power_dip": {
+        "tp": 233,
+        "fp": 0,
+        "fn": 392,
+        "precision": 1.0,
+        "recall": 0.3728,
+        "f1": 0.5431235431235432
+      },
+      "unknown_reset": {
+        "tp": 24,
+        "fp": 34,
+        "fn": 476,
+        "precision": 0.41379310344827586,
+        "recall": 0.048,
+        "f1": 0.08602150537634409
+      },
+      "uart_error": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 625,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "spi_corruption": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 590,
+        "precision": 1.0,
+        "recall": 0.02800658978583196,
+        "f1": 0.05448717948717949
+      },
+      "i2c_nack": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 626,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "firmware_stall": {
+        "tp": 43,
+        "fp": 0,
+        "fn": 583,
+        "precision": 1.0,
+        "recall": 0.06869009584664537,
+        "f1": 0.12855007473841554
+      },
+      "missing_clock": {
+        "tp": 564,
+        "fp": 0,
+        "fn": 54,
+        "precision": 1.0,
+        "recall": 0.912621359223301,
+        "f1": 0.9543147208121827
+      },
+      "gpio_glitch": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 634,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "timing_error": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 639,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "periodic_latched": {
+      "power_dip": {
+        "tp": 593,
+        "fp": 0,
+        "fn": 32,
+        "precision": 1.0,
+        "recall": 0.9488,
+        "f1": 0.9737274220032841
+      },
+      "unknown_reset": {
+        "tp": 500,
+        "fp": 97,
+        "fn": 0,
+        "precision": 0.8375209380234506,
+        "recall": 1.0,
+        "f1": 0.911577028258888
+      },
+      "uart_error": {
+        "tp": 468,
+        "fp": 1,
+        "fn": 157,
+        "precision": 0.997867803837953,
+        "recall": 0.7488,
+        "f1": 0.8555758683729433
+      },
+      "spi_corruption": {
+        "tp": 437,
+        "fp": 6,
+        "fn": 170,
+        "precision": 0.9864559819413092,
+        "recall": 0.7199341021416804,
+        "f1": 0.8323809523809523
+      },
+      "i2c_nack": {
+        "tp": 615,
+        "fp": 10,
+        "fn": 11,
+        "precision": 0.984,
+        "recall": 0.9824281150159745,
+        "f1": 0.9832134292565947
+      },
+      "firmware_stall": {
+        "tp": 619,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.9888178913738019,
+        "f1": 0.9943775100401606
+      },
+      "missing_clock": {
+        "tp": 618,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "gpio_glitch": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 634,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "timing_error": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 639,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "event_only": {
+      "power_dip": {
+        "tp": 521,
+        "fp": 0,
+        "fn": 104,
+        "precision": 1.0,
+        "recall": 0.8336,
+        "f1": 0.9092495636998255
+      },
+      "unknown_reset": {
+        "tp": 500,
+        "fp": 90,
+        "fn": 0,
+        "precision": 0.847457627118644,
+        "recall": 1.0,
+        "f1": 0.9174311926605504
+      },
+      "uart_error": {
+        "tp": 488,
+        "fp": 3,
+        "fn": 137,
+        "precision": 0.9938900203665988,
+        "recall": 0.7808,
+        "f1": 0.874551971326165
+      },
+      "spi_corruption": {
+        "tp": 436,
+        "fp": 6,
+        "fn": 171,
+        "precision": 0.9864253393665159,
+        "recall": 0.7182866556836903,
+        "f1": 0.8312678741658722
+      },
+      "i2c_nack": {
+        "tp": 615,
+        "fp": 9,
+        "fn": 11,
+        "precision": 0.9855769230769231,
+        "recall": 0.9824281150159745,
+        "f1": 0.9840000000000001
+      },
+      "firmware_stall": {
+        "tp": 619,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.9888178913738019,
+        "f1": 0.9943775100401606
+      },
+      "missing_clock": {
+        "tp": 618,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "gpio_glitch": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 634,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "timing_error": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 639,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "event_triggered": {
+      "power_dip": {
+        "tp": 594,
+        "fp": 0,
+        "fn": 31,
+        "precision": 1.0,
+        "recall": 0.9504,
+        "f1": 0.9745693191140279
+      },
+      "unknown_reset": {
+        "tp": 498,
+        "fp": 95,
+        "fn": 2,
+        "precision": 0.8397976391231029,
+        "recall": 0.996,
+        "f1": 0.9112534309240623
+      },
+      "uart_error": {
+        "tp": 435,
+        "fp": 1,
+        "fn": 190,
+        "precision": 0.9977064220183486,
+        "recall": 0.696,
+        "f1": 0.8199811498586239
+      },
+      "spi_corruption": {
+        "tp": 347,
+        "fp": 0,
+        "fn": 260,
+        "precision": 1.0,
+        "recall": 0.57166392092257,
+        "f1": 0.7274633123689728
+      },
+      "i2c_nack": {
+        "tp": 583,
+        "fp": 1,
+        "fn": 43,
+        "precision": 0.9982876712328768,
+        "recall": 0.9313099041533547,
+        "f1": 0.9636363636363637
+      },
+      "firmware_stall": {
+        "tp": 612,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.9776357827476039,
+        "f1": 0.9886914378029079
+      },
+      "missing_clock": {
+        "tp": 613,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.9919093851132686,
+        "f1": 0.9959382615759546
+      },
+      "gpio_glitch": {
+        "tp": 513,
+        "fp": 0,
+        "fn": 121,
+        "precision": 1.0,
+        "recall": 0.8091482649842271,
+        "f1": 0.8945074106364429
+      },
+      "timing_error": {
+        "tp": 608,
+        "fp": 0,
+        "fn": 31,
+        "precision": 1.0,
+        "recall": 0.9514866979655712,
+        "f1": 0.97514033680834
+      }
+    }
+  },
+  "main_per_class": {
+    "continuous": {
+      "healthy": 0.996,
+      "power_dip": 0.956,
+      "unknown_reset": 0.994,
+      "uart_error": 0.782,
+      "spi_corruption": 0.724,
+      "i2c_nack": 0.992,
+      "firmware_stall": 0.992,
+      "missing_clock": 0.986,
+      "gpio_glitch": 0.992,
+      "timing_error": 0.988,
+      "simultaneous": 0.808
+    },
+    "periodic_raw": {
+      "healthy": 1.0,
+      "power_dip": 0.384,
+      "unknown_reset": 0.048,
+      "uart_error": 0.0,
+      "spi_corruption": 0.028,
+      "i2c_nack": 0.0,
+      "firmware_stall": 0.066,
+      "missing_clock": 0.908,
+      "gpio_glitch": 0.0,
+      "timing_error": 0.0,
+      "simultaneous": 0.016
+    },
+    "periodic_latched": {
+      "healthy": 0.998,
+      "power_dip": 0.95,
+      "unknown_reset": 0.996,
+      "uart_error": 0.764,
+      "spi_corruption": 0.726,
+      "i2c_nack": 0.998,
+      "firmware_stall": 0.998,
+      "missing_clock": 0.994,
+      "gpio_glitch": 0.0,
+      "timing_error": 0.0,
+      "simultaneous": 0.344
+    },
+    "event_only": {
+      "healthy": 0.996,
+      "power_dip": 0.832,
+      "unknown_reset": 0.996,
+      "uart_error": 0.788,
+      "spi_corruption": 0.726,
+      "i2c_nack": 0.998,
+      "firmware_stall": 0.998,
+      "missing_clock": 0.994,
+      "gpio_glitch": 0.0,
+      "timing_error": 0.0,
+      "simultaneous": 0.338
+    },
+    "event_triggered": {
+      "healthy": 0.998,
+      "power_dip": 0.952,
+      "unknown_reset": 0.996,
+      "uart_error": 0.734,
+      "spi_corruption": 0.628,
+      "i2c_nack": 0.994,
+      "firmware_stall": 0.992,
+      "missing_clock": 0.994,
+      "gpio_glitch": 0.912,
+      "timing_error": 0.994,
+      "simultaneous": 0.434
+    }
+  },
+  "mcnemar_vs_event_triggered": {
+    "continuous": {
+      "ref_only_correct": 32,
+      "other_only_correct": 323,
+      "p_value": 1.1013491917896362e-61
+    },
+    "periodic_raw": {
+      "ref_only_correct": 3594,
+      "other_only_correct": 5,
+      "p_value": 0.0
+    },
+    "periodic_latched": {
+      "ref_only_correct": 1089,
+      "other_only_correct": 159,
+      "p_value": 8.78725063844576e-171
+    },
+    "event_only": {
+      "ref_only_correct": 1137,
+      "other_only_correct": 156,
+      "p_value": 2.722919112540226e-184
+    }
+  },
+  "sweeps": {
+    "buffer": {
+      "8": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.12,
+          "exact_ci": [
+            0.10707879443165971,
+            0.13424599043491142
+          ],
+          "detection_rate": 0.0385,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.3888888888888889,
+          "macro_recall": 0.03492887395351732,
+          "macro_f1": 0.058704501900177015,
+          "bytes_allocated": 64,
+          "bytes_used_mean": 64.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.57,
+          "exact_ci": [
+            0.5492077600166654,
+            0.5905482006658083
+          ],
+          "detection_rate": 0.658,
+          "false_alarm_rate": 0.005,
+          "macro_precision": 0.6181209756716465,
+          "macro_recall": 0.5625396249702439,
+          "macro_f1": 0.569979238446794,
+          "bytes_allocated": 64,
+          "bytes_used_mean": 64.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6881818181818182,
+          "exact_ci": [
+            0.6685104874658331,
+            0.7071970951480898
+          ],
+          "detection_rate": 0.721,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7587198252159889,
+          "macro_recall": 0.6755995278684588,
+          "macro_f1": 0.7088581647975869,
+          "bytes_allocated": 64,
+          "bytes_used_mean": 35.54181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.37545454545454543,
+          "exact_ci": [
+            0.35545301977834437,
+            0.3958902709554361
+          ],
+          "detection_rate": 0.443,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.3912037037037037,
+          "macro_recall": 0.33736965950319237,
+          "macro_f1": 0.32169708016643744,
+          "bytes_allocated": 64,
+          "bytes_used_mean": 42.00363636363636,
+          "latency_median": 12,
+          "latency_p95": 132,
+          "latency_n": 1442
+        }
+      },
+      "16": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.13863636363636364,
+          "exact_ci": [
+            0.12482480537814002,
+            0.1537077352545443
+          ],
+          "detection_rate": 0.067,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4074074074074074,
+          "macro_recall": 0.060988150539759936,
+          "macro_f1": 0.09197656311657604,
+          "bytes_allocated": 128,
+          "bytes_used_mean": 128.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.6677272727272727,
+          "exact_ci": [
+            0.6477668747222354,
+            0.6871029271727829
+          ],
+          "detection_rate": 0.725,
+          "false_alarm_rate": 0.005,
+          "macro_precision": 0.7489491382934006,
+          "macro_recall": 0.6708279718850227,
+          "macro_f1": 0.6969294937148391,
+          "bytes_allocated": 128,
+          "bytes_used_mean": 128.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6913636363636364,
+          "exact_ci": [
+            0.6717411548839829,
+            0.7103189713973252
+          ],
+          "detection_rate": 0.727,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7584948819659654,
+          "macro_recall": 0.6858249717293295,
+          "macro_f1": 0.7148168545078288,
+          "bytes_allocated": 128,
+          "bytes_used_mean": 46.803636363636365,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.49954545454545457,
+          "exact_ci": [
+            0.4786708035069762,
+            0.5204216902548259
+          ],
+          "detection_rate": 0.5675,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.6209150326797386,
+          "macro_recall": 0.4694896404337609,
+          "macro_f1": 0.49800883759211484,
+          "bytes_allocated": 128,
+          "bytes_used_mean": 92.7309090909091,
+          "latency_median": 9,
+          "latency_p95": 124,
+          "latency_n": 1589
+        }
+      },
+      "32": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.175,
+          "exact_ci": [
+            0.15969243747919132,
+            0.19144060220932346
+          ],
+          "detection_rate": 0.1155,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.3796296296296296,
+          "macro_recall": 0.10316324214703287,
+          "macro_f1": 0.13605256678531363,
+          "bytes_allocated": 256,
+          "bytes_used_mean": 256.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.6977272727272728,
+          "exact_ci": [
+            0.6782057082588363,
+            0.7165595053572421
+          ],
+          "detection_rate": 0.748,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7551673453312797,
+          "macro_recall": 0.7005373374844368,
+          "macro_f1": 0.7208992917946199,
+          "bytes_allocated": 256,
+          "bytes_used_mean": 256.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 256,
+          "bytes_used_mean": 53.22545454545455,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.6281818181818182,
+          "exact_ci": [
+            0.6077793395960468,
+            0.6481374195757558
+          ],
+          "detection_rate": 0.7055,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.8511184451778511,
+          "macro_recall": 0.6149063335867697,
+          "macro_f1": 0.6578185173220676,
+          "bytes_allocated": 256,
+          "bytes_used_mean": 199.95272727272726,
+          "latency_median": 9,
+          "latency_p95": 110,
+          "latency_n": 1705
+        }
+      },
+      "64": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8763636363636363,
+          "exact_ci": [
+            0.861948944337808,
+            0.8894662208900378
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9817198163154415,
+          "macro_recall": 0.8750897182492626,
+          "macro_f1": 0.917306175320406,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 440.9818181818182,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1863
+        }
+      },
+      "128": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.2768181818181818,
+          "exact_ci": [
+            0.25852273495587486,
+            0.2958917020889654
+          ],
+          "detection_rate": 0.25,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.6075650118203311,
+          "macro_recall": 0.22077544130772755,
+          "macro_f1": 0.27588378972451016,
+          "bytes_allocated": 1024,
+          "bytes_used_mean": 1024.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.7077272727272728,
+          "exact_ci": [
+            0.6883731211517133,
+            0.7263572297047184
+          ],
+          "detection_rate": 0.7525,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.7109980154779582,
+          "macro_f1": 0.7300483468804373,
+          "bytes_allocated": 1024,
+          "bytes_used_mean": 1024.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 1024,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.9109090909090909,
+          "exact_ci": [
+            0.8982774860777848,
+            0.9221081532530998
+          ],
+          "detection_rate": 0.9455,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9827109218670018,
+          "macro_recall": 0.9104460463167326,
+          "macro_f1": 0.9404265605821371,
+          "bytes_allocated": 1024,
+          "bytes_used_mean": 894.2872727272727,
+          "latency_median": 8,
+          "latency_p95": 46,
+          "latency_n": 1852
+        }
+      },
+      "256": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.37318181818181817,
+          "exact_ci": [
+            0.35320885256162454,
+            0.3935969069811665
+          ],
+          "detection_rate": 0.3765,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7203495630461922,
+          "macro_recall": 0.33265561136282035,
+          "macro_f1": 0.4153174904269719,
+          "bytes_allocated": 2048,
+          "bytes_used_mean": 2048.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.7072727272727273,
+          "exact_ci": [
+            0.6879107283303522,
+            0.7259121162878818
+          ],
+          "detection_rate": 0.7525,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589186255852922,
+          "macro_recall": 0.7105445007387292,
+          "macro_f1": 0.7297666180272798,
+          "bytes_allocated": 2048,
+          "bytes_used_mean": 2048.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 2048,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.9127272727272727,
+          "exact_ci": [
+            0.9002023529214563,
+            0.9238133113622199
+          ],
+          "detection_rate": 0.9415,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9799268549537317,
+          "macro_recall": 0.9114572198759942,
+          "macro_f1": 0.9396472095386845,
+          "bytes_allocated": 2048,
+          "bytes_used_mean": 1799.8836363636365,
+          "latency_median": 8,
+          "latency_p95": 46,
+          "latency_n": 1776
+        }
+      }
+    },
+    "pre_fraction": {
+      "0.125": {
+        "trials": 2200,
+        "exact_match": 0.8854545454545455,
+        "exact_ci": [
+          0.8714691608564392,
+          0.8980961291353643
+        ],
+        "detection_rate": 0.941,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9816692908523973,
+        "macro_recall": 0.885367189435585,
+        "macro_f1": 0.9238431260755223,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 443.6872727272727,
+        "latency_median": 8,
+        "latency_p95": 57,
+        "latency_n": 1866
+      },
+      "0.25": {
+        "trials": 2200,
+        "exact_match": 0.8763636363636363,
+        "exact_ci": [
+          0.861948944337808,
+          0.8894662208900378
+        ],
+        "detection_rate": 0.937,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9817198163154415,
+        "macro_recall": 0.8750897182492626,
+        "macro_f1": 0.917306175320406,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 440.9818181818182,
+        "latency_median": 8,
+        "latency_p95": 65,
+        "latency_n": 1863
+      },
+      "0.375": {
+        "trials": 2200,
+        "exact_match": 0.8545454545454545,
+        "exact_ci": [
+          0.8391948268774732,
+          0.8686600389168742
+        ],
+        "detection_rate": 0.9245,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9775737817433081,
+        "macro_recall": 0.8519777952700868,
+        "macro_f1": 0.8973247611893491,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 436.1818181818182,
+        "latency_median": 9,
+        "latency_p95": 73,
+        "latency_n": 1845
+      },
+      "0.5": {
+        "trials": 2200,
+        "exact_match": 0.8440909090909091,
+        "exact_ci": [
+          0.8283333000658417,
+          0.8586489222499545
+        ],
+        "detection_rate": 0.921,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.97764528500689,
+        "macro_recall": 0.8402890157849122,
+        "macro_f1": 0.8901343115268722,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 434.75272727272727,
+        "latency_median": 9,
+        "latency_p95": 76,
+        "latency_n": 1846
+      },
+      "0.625": {
+        "trials": 2200,
+        "exact_match": 0.8472727272727273,
+        "exact_ci": [
+          0.8316363691258505,
+          0.861698396857331
+        ],
+        "detection_rate": 0.925,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9815167734436245,
+        "macro_recall": 0.8421770169262429,
+        "macro_f1": 0.8970663722206559,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 439.84727272727275,
+        "latency_median": 12,
+        "latency_p95": 78,
+        "latency_n": 1871
+      },
+      "0.75": {
+        "trials": 2200,
+        "exact_match": 0.8131818181818182,
+        "exact_ci": [
+          0.796353682383915,
+          0.8289181157344252
+        ],
+        "detection_rate": 0.8855,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9816606073472565,
+        "macro_recall": 0.8018123366180595,
+        "macro_f1": 0.8705865459414656,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 440.47636363636366,
+        "latency_median": 15,
+        "latency_p95": 81,
+        "latency_n": 1880
+      },
+      "0.9": {
+        "trials": 2200,
+        "exact_match": 0.7872727272727272,
+        "exact_ci": [
+          0.7696786477286587,
+          0.8038652948124022
+        ],
+        "detection_rate": 0.8555,
+        "false_alarm_rate": 0.0,
+        "macro_precision": 0.9824445353700673,
+        "macro_recall": 0.7711563404999997,
+        "macro_f1": 0.8446234703852977,
+        "bytes_allocated": 512,
+        "bytes_used_mean": 442.8981818181818,
+        "latency_median": 17,
+        "latency_p95": 81,
+        "latency_n": 1893
+      }
+    },
+    "sampling": {
+      "1000": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8763636363636363,
+          "exact_ci": [
+            0.861948944337808,
+            0.8894662208900378
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9817198163154415,
+          "macro_recall": 0.8750897182492626,
+          "macro_f1": 0.917306175320406,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 440.9818181818182,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1863
+        }
+      },
+      "500": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9122727272727272,
+          "exact_ci": [
+            0.8997209950241579,
+            0.9233871630213203
+          ],
+          "detection_rate": 0.945,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.978543766779061,
+          "macro_recall": 0.915571402565321,
+          "macro_f1": 0.9414113927592158,
+          "bytes_allocated": 4096,
+          "bytes_used_mean": 4096.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.24181818181818182,
+          "exact_ci": [
+            0.22438546555774094,
+            0.2601509911458624
+          ],
+          "detection_rate": 0.207,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.6069958847736625,
+          "macro_recall": 0.17877629171565845,
+          "macro_f1": 0.22487891047553768,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.7009090909090909,
+          "exact_ci": [
+            0.681439613071253,
+            0.7196781442122107
+          ],
+          "detection_rate": 0.748,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7566951566951566,
+          "macro_recall": 0.7034489591100042,
+          "macro_f1": 0.7242740940838915,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6863636363636364,
+          "exact_ci": [
+            0.6666648686202793,
+            0.7054126890408522
+          ],
+          "detection_rate": 0.7295,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7573225455578396,
+          "macro_recall": 0.6872207948630515,
+          "macro_f1": 0.7159784574535819,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 36.974545454545456,
+          "latency_median": 10,
+          "latency_p95": 57,
+          "latency_n": 1610
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8895454545454545,
+          "exact_ci": [
+            0.8757617691725679,
+            0.9019710769630165
+          ],
+          "detection_rate": 0.929,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9811094152098678,
+          "macro_recall": 0.8897650136064988,
+          "macro_f1": 0.9277255746993753,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 441.26545454545453,
+          "latency_median": 9,
+          "latency_p95": 53,
+          "latency_n": 1836
+        }
+      },
+      "250": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.7268181818181818,
+          "exact_ci": [
+            0.7078146767371138,
+            0.7450309361236289
+          ],
+          "detection_rate": 0.839,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.8236494861542583,
+          "macro_recall": 0.7788368362898086,
+          "macro_f1": 0.7875578639275486,
+          "bytes_allocated": 2048,
+          "bytes_used_mean": 2048.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.3181818181818182,
+          "exact_ci": [
+            0.29904983088014386,
+            0.3379476738407036
+          ],
+          "detection_rate": 0.321,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7143723718166209,
+          "macro_recall": 0.2704912211198592,
+          "macro_f1": 0.355871816560134,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.6918181818181818,
+          "exact_ci": [
+            0.6722027659141716,
+            0.7107648666053343
+          ],
+          "detection_rate": 0.741,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7540611751138067,
+          "macro_recall": 0.6933944988632715,
+          "macro_f1": 0.7168486878723441,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6372727272727273,
+          "exact_ci": [
+            0.6169587213808563,
+            0.657108162554904
+          ],
+          "detection_rate": 0.677,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7546464978358666,
+          "macro_recall": 0.6349684189792044,
+          "macro_f1": 0.6779000202365455,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 23.236363636363638,
+          "latency_median": 12,
+          "latency_p95": 66,
+          "latency_n": 1551
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.7090909090909091,
+          "exact_ci": [
+            0.6897604369671454,
+            0.72769243260388
+          ],
+          "detection_rate": 0.8135,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.8256827754875116,
+          "macro_recall": 0.7552002164076996,
+          "macro_f1": 0.774157205965137,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 393.26181818181817,
+          "latency_median": 12,
+          "latency_p95": 54,
+          "latency_n": 1585
+        }
+      },
+      "125": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.6686363636363636,
+          "exact_ci": [
+            0.6486879125579808,
+            0.6879969018134331
+          ],
+          "detection_rate": 0.728,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7450436136847524,
+          "macro_recall": 0.6676655721219713,
+          "macro_f1": 0.6926834298658578,
+          "bytes_allocated": 1024,
+          "bytes_used_mean": 1024.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.4727272727272727,
+          "exact_ci": [
+            0.45193038418034354,
+            0.4936192415277835
+          ],
+          "detection_rate": 0.5095,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7268985099867452,
+          "macro_recall": 0.44446824233925913,
+          "macro_f1": 0.5316623425956278,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.6659090909090909,
+          "exact_ci": [
+            0.6459250459975314,
+            0.6853147309446952
+          ],
+          "detection_rate": 0.726,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7446079619992664,
+          "macro_recall": 0.6644795836401072,
+          "macro_f1": 0.6903424033322204,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.5886363636363636,
+          "exact_ci": [
+            0.5679364555848477,
+            0.6090272608637392
+          ],
+          "detection_rate": 0.6405,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7441628925749956,
+          "macro_recall": 0.5804209145805482,
+          "macro_f1": 0.6238704186123711,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 15.396363636363636,
+          "latency_median": 12,
+          "latency_p95": 76,
+          "latency_n": 1372
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.6522727272727272,
+          "exact_ci": [
+            0.6321217011593603,
+            0.67189288863693
+          ],
+          "detection_rate": 0.7095,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7447420020639836,
+          "macro_recall": 0.6494017084795449,
+          "macro_f1": 0.6798143473010834,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 358.27272727272725,
+          "latency_median": 12,
+          "latency_p95": 76,
+          "latency_n": 1368
+        }
+      }
+    },
+    "noise": {
+      "low": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9418181818181818,
+          "exact_ci": [
+            0.9312443931489522,
+            0.9508516703793883
+          ],
+          "detection_rate": 0.963,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9885401096163429,
+          "macro_recall": 0.9432823287176784,
+          "macro_f1": 0.9623841515767313,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.23045454545454547,
+          "exact_ci": [
+            0.21333582449948785,
+            0.24851297624916852
+          ],
+          "detection_rate": 0.19,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4920634920634921,
+          "macro_recall": 0.16741346605763083,
+          "macro_f1": 0.2072691276600905,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.7159090909090909,
+          "exact_ci": [
+            0.6967001337797083,
+            0.7343653293642853
+          ],
+          "detection_rate": 0.7525,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7654320987654322,
+          "macro_recall": 0.7190798162816088,
+          "macro_f1": 0.7383544344419015,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.7072727272727273,
+          "exact_ci": [
+            0.6879107283303522,
+            0.7259121162878818
+          ],
+          "detection_rate": 0.7425,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7663178873941205,
+          "macro_recall": 0.7097398056091998,
+          "macro_f1": 0.7338308278273665,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 51.949090909090906,
+          "latency_median": 8,
+          "latency_p95": 52,
+          "latency_n": 1833
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8818181818181818,
+          "exact_ci": [
+            0.8676580329351796,
+            0.8946472071510406
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9859291606016496,
+          "macro_recall": 0.883759479829913,
+          "macro_f1": 0.9234230541486781,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 436.59636363636366,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1872
+        }
+      },
+      "nominal": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8763636363636363,
+          "exact_ci": [
+            0.861948944337808,
+            0.8894662208900378
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9817198163154415,
+          "macro_recall": 0.8750897182492626,
+          "macro_f1": 0.917306175320406,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 440.9818181818182,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1863
+        }
+      },
+      "high": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.8790909090909091,
+          "exact_ci": [
+            0.864802374184868,
+            0.8920578284721652
+          ],
+          "detection_rate": 0.9625,
+          "false_alarm_rate": 0.085,
+          "macro_precision": 0.927071136444153,
+          "macro_recall": 0.9404921984221976,
+          "macro_f1": 0.9301703739289757,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.21636363636363637,
+          "exact_ci": [
+            0.19965938473102984,
+            0.23405672263349214
+          ],
+          "detection_rate": 0.175,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.5026455026455027,
+          "macro_recall": 0.15003918891331922,
+          "macro_f1": 0.18500130302691012,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.6863636363636364,
+          "exact_ci": [
+            0.6666648686202793,
+            0.7054126890408522
+          ],
+          "detection_rate": 0.7635,
+          "false_alarm_rate": 0.04,
+          "macro_precision": 0.7244066196782183,
+          "macro_recall": 0.7151095875316363,
+          "macro_f1": 0.7166220054253385,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6813636363636364,
+          "exact_ci": [
+            0.661591189450768,
+            0.7005037995901866
+          ],
+          "detection_rate": 0.7545,
+          "false_alarm_rate": 0.04,
+          "macro_precision": 0.7271420507088986,
+          "macro_recall": 0.7075484122583942,
+          "macro_f1": 0.7142074950444508,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 60.269090909090906,
+          "latency_median": 8,
+          "latency_p95": 47,
+          "latency_n": 996
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8318181818181818,
+          "exact_ci": [
+            0.8156130756432015,
+            0.8468664782412517
+          ],
+          "detection_rate": 0.896,
+          "false_alarm_rate": 0.015,
+          "macro_precision": 0.9704266779807048,
+          "macro_recall": 0.8311768386248947,
+          "macro_f1": 0.887405050529508,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 449.51272727272726,
+          "latency_median": 9,
+          "latency_p95": 72,
+          "latency_n": 1753
+        }
+      },
+      "severe": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.6136363636363636,
+          "exact_ci": [
+            0.5931081493504523,
+            0.6337684101990181
+          ],
+          "detection_rate": 0.979,
+          "false_alarm_rate": 0.4,
+          "macro_precision": 0.7710435793784962,
+          "macro_recall": 0.9290771920428019,
+          "macro_f1": 0.8265218502725893,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22227272727272726,
+          "exact_ci": [
+            0.20539117745857707,
+            0.24012251100251733
+          ],
+          "detection_rate": 0.1785,
+          "false_alarm_rate": 0.005,
+          "macro_precision": 0.4664814814814815,
+          "macro_recall": 0.15960247585994294,
+          "macro_f1": 0.1938683331073399,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.5959090909090909,
+          "exact_ci": [
+            0.5752534211849072,
+            0.6162303950748458
+          ],
+          "detection_rate": 0.8165,
+          "false_alarm_rate": 0.19,
+          "macro_precision": 0.6230956165612237,
+          "macro_recall": 0.7071845205508959,
+          "macro_f1": 0.6575136781306039,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.5931818181818181,
+          "exact_ci": [
+            0.5725090147015914,
+            0.6135297641289741
+          ],
+          "detection_rate": 0.8095,
+          "false_alarm_rate": 0.195,
+          "macro_precision": 0.622919698867006,
+          "macro_recall": 0.6998614278890545,
+          "macro_f1": 0.6548112613955792,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 74.24363636363637,
+          "latency_median": 9,
+          "latency_p95": 56,
+          "latency_n": 376
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.72,
+          "exact_ci": [
+            0.7008664781214855,
+            0.738366541166289
+          ],
+          "detection_rate": 0.8135,
+          "false_alarm_rate": 0.085,
+          "macro_precision": 0.9088496349325808,
+          "macro_recall": 0.7160040240504296,
+          "macro_f1": 0.7972149169611247,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 473.2327272727273,
+          "latency_median": 9,
+          "latency_p95": 77,
+          "latency_n": 1442
+        }
+      }
+    },
+    "missed": {
+      "0.0": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6922727272727273,
+          "exact_ci": [
+            0.6726643988022692,
+            0.7112107399554345
+          ],
+          "detection_rate": 0.735,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7589215327310566,
+          "macro_recall": 0.6943750933432251,
+          "macro_f1": 0.7204050595905037,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 53.46181818181818,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8763636363636363,
+          "exact_ci": [
+            0.861948944337808,
+            0.8894662208900378
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9817198163154415,
+          "macro_recall": 0.8750897182492626,
+          "macro_f1": 0.917306175320406,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 440.9818181818182,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1863
+        }
+      },
+      "0.1": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6609090909090909,
+          "exact_ci": [
+            0.6408617050426724,
+            0.6803955032793776
+          ],
+          "detection_rate": 0.7045,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7557658028246264,
+          "macro_recall": 0.6607289508798028,
+          "macro_f1": 0.7001692615708038,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 48.29454545454546,
+          "latency_median": 9,
+          "latency_p95": 55,
+          "latency_n": 1580
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.865909090909091,
+          "exact_ci": [
+            0.8510303509782373,
+            0.8795121707710574
+          ],
+          "detection_rate": 0.926,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9803610586555749,
+          "macro_recall": 0.8635662585844217,
+          "macro_f1": 0.9108508660247101,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 438.1890909090909,
+          "latency_median": 10,
+          "latency_p95": 67,
+          "latency_n": 1852
+        }
+      },
+      "0.2": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.6168181818181818,
+          "exact_ci": [
+            0.5963158262795253,
+            0.6369132769373301
+          ],
+          "detection_rate": 0.6525,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7532814042583691,
+          "macro_recall": 0.608409288864992,
+          "macro_f1": 0.6669860577171615,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 42.734545454545454,
+          "latency_median": 12,
+          "latency_p95": 68,
+          "latency_n": 1597
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.8363636363636363,
+          "exact_ci": [
+            0.8203206338243747,
+            0.8512339824420574
+          ],
+          "detection_rate": 0.892,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9772222222222222,
+          "macro_recall": 0.8301766318188862,
+          "macro_f1": 0.8901690508828829,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 427.08,
+          "latency_median": 12,
+          "latency_p95": 72,
+          "latency_n": 1811
+        }
+      },
+      "0.4": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.5477272727272727,
+          "exact_ci": [
+            0.526863780684046,
+            0.5684243743267315
+          ],
+          "detection_rate": 0.585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7403844177202179,
+          "macro_recall": 0.5328670244781404,
+          "macro_f1": 0.6092769233182714,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 32.57818181818182,
+          "latency_median": 14,
+          "latency_p95": 84,
+          "latency_n": 1583
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.7940909090909091,
+          "exact_ci": [
+            0.7766879090105961,
+            0.810468627103433
+          ],
+          "detection_rate": 0.849,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9710648148148149,
+          "macro_recall": 0.7859977211655629,
+          "macro_f1": 0.8593182624462896,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 408.44363636363636,
+          "latency_median": 14,
+          "latency_p95": 82,
+          "latency_n": 1732
+        }
+      },
+      "0.6": {
+        "continuous": {
+          "trials": 2200,
+          "exact_match": 0.9272727272727272,
+          "exact_ci": [
+            0.9156601590379639,
+            0.9373957048680445
+          ],
+          "detection_rate": 0.9585,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9776686255852923,
+          "macro_recall": 0.9327781660625134,
+          "macro_f1": 0.95029005051861,
+          "bytes_allocated": 8192,
+          "bytes_used_mean": 8192.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_raw": {
+          "trials": 2200,
+          "exact_match": 0.22272727272727272,
+          "exact_ci": [
+            0.20583229587712973,
+            0.24058889882216258
+          ],
+          "detection_rate": 0.1775,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.4871794871794872,
+          "macro_recall": 0.15649640513194849,
+          "macro_f1": 0.1943242979143257,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "periodic_latched": {
+          "trials": 2200,
+          "exact_match": 0.705,
+          "exact_ci": [
+            0.6855991062017166,
+            0.7236862072255279
+          ],
+          "detection_rate": 0.751,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7582645226713023,
+          "macro_recall": 0.707823412303355,
+          "macro_f1": 0.7275907742816794,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 512.0,
+          "latency_median": null,
+          "latency_p95": null,
+          "latency_n": 0
+        },
+        "event_only": {
+          "trials": 2200,
+          "exact_match": 0.42818181818181816,
+          "exact_ci": [
+            0.4076476431683082,
+            0.4489663711964265
+          ],
+          "detection_rate": 0.4465,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.7300146346954857,
+          "macro_recall": 0.3948805360105009,
+          "macro_f1": 0.4920105731924773,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 21.62909090909091,
+          "latency_median": 18,
+          "latency_p95": 106,
+          "latency_n": 1529
+        },
+        "event_triggered": {
+          "trials": 2200,
+          "exact_match": 0.7095454545454546,
+          "exact_ci": [
+            0.6902229214609542,
+            0.7281374543482692
+          ],
+          "detection_rate": 0.7545,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9611614549970713,
+          "macro_recall": 0.6969854122392776,
+          "macro_f1": 0.7950804978868014,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 364.34909090909093,
+          "latency_median": 17,
+          "latency_p95": 101,
+          "latency_n": 1555
+        }
+      }
+    },
+    "rearm_ablation": {
+      "nominal": {
+        "with_rearm": {
+          "trials": 2200,
+          "exact_match": 0.8763636363636363,
+          "exact_ci": [
+            0.861948944337808,
+            0.8894662208900378
+          ],
+          "detection_rate": 0.937,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9817198163154415,
+          "macro_recall": 0.8750897182492626,
+          "macro_f1": 0.917306175320406,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 440.9818181818182,
+          "latency_median": 8,
+          "latency_p95": 65,
+          "latency_n": 1863
+        },
+        "without_rearm": {
+          "trials": 2200,
+          "exact_match": 0.7113636363636363,
+          "exact_ci": [
+            0.6920730897270593,
+            0.7299173110349555
+          ],
+          "detection_rate": 0.729,
+          "false_alarm_rate": 0.0,
+          "macro_precision": 0.9908925318761383,
+          "macro_recall": 0.6880497991903475,
+          "macro_f1": 0.8033505429706232,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 471.64363636363635,
+          "latency_median": 9,
+          "latency_p95": 48,
+          "latency_n": 1570
+        }
+      },
+      "severe": {
+        "with_rearm": {
+          "trials": 2200,
+          "exact_match": 0.72,
+          "exact_ci": [
+            0.7008664781214855,
+            0.738366541166289
+          ],
+          "detection_rate": 0.8135,
+          "false_alarm_rate": 0.085,
+          "macro_precision": 0.9088496349325808,
+          "macro_recall": 0.7160040240504296,
+          "macro_f1": 0.7972149169611247,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 473.2327272727273,
+          "latency_median": 9,
+          "latency_p95": 77,
+          "latency_n": 1442
+        },
+        "without_rearm": {
+          "trials": 2200,
+          "exact_match": 0.24954545454545454,
+          "exact_ci": [
+            0.23190905588431232,
+            0.268055006868655
+          ],
+          "detection_rate": 0.2235,
+          "false_alarm_rate": 0.035,
+          "macro_precision": 0.8631401550519198,
+          "macro_recall": 0.18354985485767183,
+          "macro_f1": 0.3005251794567727,
+          "bytes_allocated": 512,
+          "bytes_used_mean": 502.72,
+          "latency_median": 9,
+          "latency_p95": 56,
+          "latency_n": 376
+        }
+      }
+    }
+  },
+  "link": {
+    "dumps": 2000,
+    "frames_per_dump": 16,
+    "retries": 3,
+    "schemes": {
+      "none": {
+        "1e-05": {
+          "delivered_correct": 0.959,
+          "accepted_corrupt": 0.041,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0,
+          "wire_bits_per_dump": 5600
+        },
+        "0.0001": {
+          "delivered_correct": 0.6495,
+          "accepted_corrupt": 0.3505,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0,
+          "wire_bits_per_dump": 5600
+        },
+        "0.001": {
+          "delivered_correct": 0.01,
+          "accepted_corrupt": 0.99,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0,
+          "wire_bits_per_dump": 5600
+        },
+        "0.003": {
+          "delivered_correct": 0.0,
+          "accepted_corrupt": 1.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0,
+          "wire_bits_per_dump": 5600
+        },
+        "0.01": {
+          "delivered_correct": 0.0,
+          "accepted_corrupt": 1.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0,
+          "wire_bits_per_dump": 5600
+        }
+      },
+      "parity": {
+        "1e-05": {
+          "delivered_correct": 1.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.0475,
+          "wire_bits_per_dump": 6178
+        },
+        "0.0001": {
+          "delivered_correct": 1.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.4855,
+          "wire_bits_per_dump": 6347
+        },
+        "0.001": {
+          "delivered_correct": 0.889,
+          "accepted_corrupt": 0.0215,
+          "gave_up": 0.0895,
+          "frames_sent_per_dump": 21.778,
+          "wire_bits_per_dump": 8385
+        },
+        "0.003": {
+          "delivered_correct": 0.0885,
+          "accepted_corrupt": 0.0085,
+          "gave_up": 0.903,
+          "frames_sent_per_dump": 35.203,
+          "wire_bits_per_dump": 13553
+        },
+        "0.01": {
+          "delivered_correct": 0.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 1.0,
+          "frames_sent_per_dump": 59.5685,
+          "wire_bits_per_dump": 22934
+        }
+      },
+      "crc16": {
+        "1e-05": {
+          "delivered_correct": 1.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.044,
+          "wire_bits_per_dump": 5936
+        },
+        "0.0001": {
+          "delivered_correct": 1.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.0,
+          "frames_sent_per_dump": 16.4585,
+          "wire_bits_per_dump": 6090
+        },
+        "0.001": {
+          "delivered_correct": 0.925,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.075,
+          "frames_sent_per_dump": 21.4725,
+          "wire_bits_per_dump": 7945
+        },
+        "0.003": {
+          "delivered_correct": 0.134,
+          "accepted_corrupt": 0.0,
+          "gave_up": 0.866,
+          "frames_sent_per_dump": 34.204,
+          "wire_bits_per_dump": 12655
+        },
+        "0.01": {
+          "delivered_correct": 0.0,
+          "accepted_corrupt": 0.0,
+          "gave_up": 1.0,
+          "frames_sent_per_dump": 59.3275,
+          "wire_bits_per_dump": 21951
+        }
+      }
+    }
+  },
+  "runtime_s": 123.5
+}

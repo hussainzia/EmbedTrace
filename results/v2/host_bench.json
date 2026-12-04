@@ -1,0 +1,1 @@
+{"host_ns_per_sample": {"event_triggered": 7.56, "periodic_latched": 1.49, "event_only": 5.00}, "samples": 20000000, "note": "host CPU, not MCU", "sink": 19999637}
