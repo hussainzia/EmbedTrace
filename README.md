@@ -2,6 +2,8 @@
 
 A black box recorder for small embedded systems. It keeps a 64-sample window around suspicious events (supply voltage, clock, heartbeat, GPIO, UART/SPI/I2C errors, resets) in 512 bytes of RAM, then explains the most likely cause from that window.
 
+**Live dashboard:** https://hussainzia.github.io/EmbedTrace/dashboard/
+
 ![EmbedTrace dashboard replaying a firmware stall](docs/images/dashboard.png)
 
 > **Status:** every result below is from simulation. The C firmware is tested on a host and cross-compiles for an STM32F401, but it has not been run on a board yet.
