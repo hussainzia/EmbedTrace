@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmbedTrace dashboard (simulation mode)</title>
+<style>
+  :root {
+    --paper: #f2f4f6;
+    --panel: #ffffff;
+    --ink: #15202b;
+    --muted: #5b6670;
+    --rule: #d9dee3;
+    --soft: #eef1f4;
+    --orange: #ff4f00;          /* flight recorders are painted this colour */
+    --orange-wash: rgba(255, 79, 0, 0.10);
+    /* channel colours follow the resistor colour code, like a logic analyser */
+    --ch1: #8b5a2b;  /* brown  : supply */
+    --ch2: #d7263d;  /* red    : heartbeat */
+    --ch3: #c99a00;  /* yellow : data-ready */
+    --ch4: #2e9e44;  /* green  : clock */
+    --ch5: #2f6fde;  /* blue   : bus events */
+    --ch6: #7a4fd8;  /* violet : detectors */
+    --good: #2e7d32;
+    --bad: #c62828;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    padding: 14px 20px; background: var(--ink); color: #fff;
+  }
+  header h1 { font-size: 18px; margin: 0; font-weight: 650; letter-spacing: 0.2px; }
+  header h1 span { color: var(--orange); }
+  header p { margin: 0; color: #b8c2cc; font-size: 13px; flex: 1 1 260px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, button {
+    font: inherit; font-size: 13px; color: var(--ink); background: #fff;
+    border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; cursor: pointer;
+  }
+  button.primary { background: var(--orange); color: #fff; border-color: var(--orange); min-width: 64px; }
+  button:focus-visible, select:focus-visible, canvas:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .time { font-family: var(--mono); font-size: 13px; color: #fff; min-width: 92px; }
+  main { padding: 16px 20px 40px; display: grid; gap: 16px; align-items: start;
+         grid-template-columns: minmax(0, 1fr) 360px; max-width: 1500px; margin: 0 auto; }
+  .col { display: grid; gap: 16px; min-width: 0; }
+  section { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+  section h2 { font-size: 15px; margin: 0 0 2px; }
+  section .sub { color: var(--muted); font-size: 12.5px; margin: 0 0 10px; }
+  .wide { grid-column: 1 / -1; }
+  .busgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1100px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    .busgrid { grid-template-columns: 1fr; }
+  }
+  canvas { display: block; width: 100%; }
+  #scope { height: 436px; }
+  #overview { height: 64px; margin-top: 8px; cursor: pointer; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px;
+         padding: 6px 8px; border-radius: 5px; display: none; z-index: 5; white-space: pre; font-family: var(--mono); }
+  /* recorder */
+  .fsm { display: flex; align-items: center; gap: 6px; margin: 4px 0 10px; flex-wrap: wrap; }
+  .fsm .st { border: 1.5px solid var(--rule); border-radius: 14px; padding: 3px 11px; font-size: 12.5px; color: var(--muted); }
+  .fsm .st.on { border-color: var(--orange); color: #fff; background: var(--orange); }
+  .fsm .arrow { color: var(--muted); font-size: 12px; }
+  #ring { width: 100%; max-width: 300px; display: block; margin: 0 auto; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 12.5px; margin-top: 8px; }
+  .stats b { font-weight: 600; }
+  /* registers */
+  .reg { margin: 8px 0; }
+  .reg .name { font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; }
+  .reg .name code { font-family: var(--mono); color: var(--ink); }
+  .bits { display: flex; gap: 2px; margin-top: 3px; flex-wrap: wrap; }
+  .bit { width: 30px; text-align: center; font-family: var(--mono); font-size: 12px; border: 1px solid var(--rule);
+         border-radius: 3px; padding: 1px 0; background: var(--soft); color: var(--muted); }
+  .bit.one { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .bit.hot { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .bit small { display: block; font-size: 8.5px; font-family: system-ui, sans-serif; line-height: 1.1; color: inherit; opacity: 0.8; }
+  .bit.narrow { width: 18px; }
+  .meter { height: 6px; background: var(--soft); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+  .meter div { height: 100%; background: var(--ch6); }
+  .ff { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 12.5px; margin-top: 6px; }
+  .ff span:nth-child(even) { font-family: var(--mono); }
+  /* bus */
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--rule); padding: 4px 6px; }
+  td { border-bottom: 1px solid var(--soft); padding: 4px 6px; vertical-align: top; }
+  td.mono { font-family: var(--mono); }
+  .frame { display: inline-flex; gap: 1px; }
+  .frame b { font-family: var(--mono); font-weight: 400; font-size: 11px; width: 13px; text-align: center; border-radius: 2px; background: var(--soft); }
+  .frame b.ctl { background: #dfe6ee; }
+  .frame b.err { background: var(--bad); color: #fff; }
+  .ok { color: var(--good); font-weight: 600; }
+  .no { color: var(--bad); font-weight: 600; }
+  h3 { font-size: 13px; margin: 6px 0 4px; }
+  /* diagnosis */
+  .truth { font-size: 13px; margin-bottom: 8px; }
+  .chip { display: inline-block; border-radius: 10px; padding: 1px 8px; font-size: 12px; margin: 1px 3px 1px 0; background: var(--soft); }
+  .chip.hit { background: #e3f2e5; color: var(--good); }
+  .chip.wrong { background: #fde7e7; color: var(--bad); }
+  .chip.missed { background: transparent; border: 1px dashed var(--bad); color: var(--bad); }
+  .evidence { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+  .evidence li { margin: 2px 0; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  /* results */
+  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 14px; margin-top: 12px; }
+  .figs img { width: 100%; border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+  .figs figcaption { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .figs figure { margin: 0; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Embed<span>Trace</span></h1>
+  <p>Simulation mode. Every run below comes from the Python model in this repository; nothing here is a hardware measurement.</p>
+  <div class="controls">
+    <label for="scenario" style="color:#b8c2cc;font-size:13px">Run</label>
+    <select id="scenario"></select>
+    <button id="back" title="Step back (left arrow)">&lsaquo; 1 ms</button>
+    <button id="play" class="primary" title="Play or pause (space)">Play</button>
+    <button id="fwd" title="Step forward (right arrow)">1 ms &rsaquo;</button>
+    <select id="speed" title="Playback speed">
+      <option value="40">0.04x</option>
+      <option value="150" selected>0.15x</option>
+      <option value="1000">real time</option>
+    </select>
+    <button id="jump" title="Jump to the trigger">Go to trigger</button>
+    <span class="time" id="clock" aria-live="off">t = 0 ms</span>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+  <section class="analyzer">
+    <h2>Signals seen by the observer</h2>
+    <p class="sub">A 256 ms view that follows the cursor. The grey band is what the ring buffer holds right now; it turns orange once a trigger fires and stays put when the window is frozen.</p>
+    <canvas id="scope" tabindex="0" aria-label="Waveform view; hover for values"></canvas>
+    <canvas id="overview" aria-label="Whole run; click to move the cursor"></canvas>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section>
+    <h2>Diagnosis</h2>
+    <p class="sub">Each method's verdict on what it had kept at the end of the run.</p>
+    <div id="diag"></div>
+  </section>
+  </div>
+
+  <div class="col">
+  <section class="side">
+    <h2>Recorder</h2>
+    <p class="sub">64 slots of 8 bytes, 16 kept before the trigger and 47 after it.</p>
+    <div class="fsm" id="fsm"></div>
+    <svg id="ring" viewBox="0 0 240 240" role="img" aria-label="Ring buffer slots"></svg>
+    <div class="stats" id="recstats"></div>
+  </section>
+
+  <section class="side">
+    <h2>Registers and logic at the cursor</h2>
+    <p class="sub">Raw bits as the observer's ISR sees them on this millisecond.</p>
+    <div id="regs"></div>
+  </section>
+  </div>
+
+  <section class="wide">
+    <h2>Bus activity up to the cursor</h2>
+    <p class="sub">Decoded at bit level: UART 8E1, SPI with a CRC-8 trailer, I2C address and ACK. Red cells are bits that were flipped on the wire.</p>
+    <div class="busgrid" id="bus"></div>
+  </section>
+
+  <section class="wide">
+    <h2>Experiment results</h2>
+    <p class="sub" id="ressub"></p>
+    <div id="restable"></div>
+    <div class="figs">
+      <figure><img src="../results/v2/figures/main_comparison.png" alt="Accuracy and memory for each method" loading="lazy"><figcaption>Accuracy against memory on the test seeds.</figcaption></figure>
+      <figure><img src="../results/v2/figures/per_class.png" alt="Accuracy per fault class" loading="lazy"><figcaption>Where each method succeeds and fails.</figcaption></figure>
+      <figure><img src="../results/v2/figures/sweeps.png" alt="Buffer size, sampling rate, noise and missed trigger sweeps" loading="lazy"><figcaption>Sweeps: buffer size, sampling rate, noise, missed triggers.</figcaption></figure>
+      <figure><img src="../results/v2/figures/link_reliability.png" alt="Snapshot delivery over a noisy link" loading="lazy"><figcaption>Getting the snapshot off the board intact.</figcaption></figure>
+    </div>
+  </section>
+</main>
+<div id="tip"></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.EMBEDTRACE;
+const C = D.constants;
+const N = 1024, SPAN = 256, CAP = C.capacity;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = { ink: css('--ink'), muted: css('--muted'), rule: css('--rule'), soft: css('--soft'),
+  orange: css('--orange'), ch1: css('--ch1'), ch2: css('--ch2'), ch3: css('--ch3'),
+  ch4: css('--ch4'), ch5: css('--ch5'), ch6: css('--ch6') };
+const FAULT_COL = { power_dip: COL.ch1, unknown_reset: COL.ink, uart_error: COL.ch5, spi_corruption: '#1b9aaa',
+  i2c_nack: '#5c6bc0', firmware_stall: COL.ch2, missing_clock: COL.ch4, gpio_glitch: COL.ch3, timing_error: COL.ch6 };
+const STATES = ['ARMED', 'POST', 'FROZEN'];
+const nice = s => s.replace(/_/g, ' ');
+const volts = a => a * C.full_scale / C.adc_max;
+
+let sc = null, t = 0, playing = false, lastTs = 0, acc = 0;
+
+/* ---------- scenario list ---------- */
+const sel = document.getElementById('scenario');
+D.scenarios.forEach((s, i) => {
+  const o = document.createElement('option');
+  const what = s.labels.length ? s.labels.map(nice).join(' + ') : 'healthy run';
+  o.value = i;
+  o.textContent = `${what} (seed ${s.seed})${s.kind === 'missed' ? ', missed by the recorder' : ''}`;
+  sel.appendChild(o);
+});
+sel.addEventListener('change', () => load(+sel.value));
+
+function load(i) {
+  sc = D.scenarios[i];
+  // derived per-tick values used by several panels
+  sc.freeze = sc.state.indexOf(2);
+  sc.rearmTicks = [];
+  for (let k = 1; k < N; k++) if (sc.state[k - 1] === 1 && sc.state[k] === 0) sc.rearmTicks.push(k);
+  sc.trigTicks = [];
+  sc.trig.forEach((v, k) => { if (v) sc.trigTicks.push(k); });
+  t = sc.trigger_tick !== null ? Math.max(0, sc.trigger_tick - 40) : 300;
+  renderDiag();
+  draw();
+}
+
+/* ---------- canvas helpers ---------- */
+function fit(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) {
+    cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return [g, r.width, r.height];
+}
+
+function heldRange(k) {
+  // ticks currently in the ring at tick k: writes happen every tick until frozen
+  const last = sc.freeze >= 0 && k >= sc.freeze ? sc.freeze : k;
+  return [Math.max(0, last - CAP + 1), last];
+}
+
+/* ---------- waveform view ---------- */
+const scope = document.getElementById('scope');
+const LANES = [
+  { key: 'supply', label: 'CH1 supply', h: 104, col: 'ch1' },
+  { key: 'hb', label: 'CH2 heartbeat', h: 30, col: 'ch2' },
+  { key: 'gpio', label: 'CH3 data-ready', h: 30, col: 'ch3' },
+  { key: 'clk', label: 'CH4 clock edges/ms', h: 44, col: 'ch4' },
+  { key: 'bus', label: 'CH5 events', h: 64, col: 'ch5' },
+  { key: 'det', label: 'CH6 detectors', h: 104, col: 'ch6' },
+];
+const LEFT = 150;
+
+function viewStart() { return Math.max(0, Math.min(N - SPAN, t - Math.round(SPAN * 0.7))); }
+
+function drawScope() {
+  const [g, W, H] = fit(scope);
+  g.clearRect(0, 0, W, H);
+  const v0 = viewStart(), pw = W - LEFT - 8, x = k => LEFT + (k - v0 + 0.5) * pw / SPAN;
+  // band: ring contents
+  const [h0, h1] = heldRange(t);
+  const st = sc.state[t];
+  g.fillStyle = st === 0 ? 'rgba(21,32,43,0.06)' : 'rgba(255,79,0,0.10)';
+  g.fillRect(x(Math.max(h0, v0)) - pw / SPAN / 2, 0, Math.max(0, x(Math.min(h1, v0 + SPAN - 1)) - x(Math.max(h0, v0)) + pw / SPAN), H - 14);
+  // time grid
+  g.strokeStyle = COL.soft; g.lineWidth = 1; g.fillStyle = COL.muted; g.font = '11px system-ui';
+  for (let k = Math.ceil(v0 / 25) * 25; k < v0 + SPAN; k += 25) {
+    g.beginPath(); g.moveTo(x(k), 0); g.lineTo(x(k), H - 14); g.stroke();
+    g.fillText(k + ' ms', x(k) - 14, H - 2);
+  }
+  let y = 4;
+  for (const L of LANES) {
+    const top = y, h = L.h - 8, col = COL[L.col];
+    g.fillStyle = col; g.fillRect(6, top + 3, 8, 8);
+    g.fillStyle = COL.ink; g.font = '12px system-ui'; g.fillText(L.label.split(' ')[0], 19, top + 11);
+    g.fillStyle = COL.muted; g.fillText(L.label.split(' ').slice(1).join(' '), 19, top + 25);
+    g.strokeStyle = COL.rule; g.beginPath(); g.moveTo(LEFT, top + L.h - 2); g.lineTo(W - 8, top + L.h - 2); g.stroke();
+    if (L.key === 'supply') {
+      const vmin = 2.4, vmax = 3.5, yy = v => top + h - (v - vmin) / (vmax - vmin) * h;
+      g.strokeStyle = COL.orange; g.setLineDash([4, 3]); g.lineWidth = 1;
+      g.beginPath(); g.moveTo(LEFT, yy(3.0)); g.lineTo(W - 8, yy(3.0)); g.stroke(); g.setLineDash([]);
+      g.fillStyle = COL.orange; g.font = '10.5px system-ui'; g.fillText('3.00 V', LEFT + 3, yy(3.0) - 3);
+      g.fillStyle = COL.muted; g.textAlign = 'right'; g.fillText('3.3 V', LEFT - 6, yy(3.3) + 4);
+      g.fillText('2.5 V', LEFT - 6, yy(2.5) + 4); g.textAlign = 'left';
+      g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath();
+      for (let k = v0; k < v0 + SPAN; k++) { const p = yy(Math.max(vmin, volts(sc.adc[k]))); k === v0 ? g.moveTo(x(k), p) : g.lineTo(x(k), p); }
+      g.stroke();
+    } else if (L.key === 'hb' || L.key === 'gpio') {
+      const bit = L.key === 'hb' ? 64 : 128;
+      g.strokeStyle = col; g.lineWidth = 1.6; g.beginPath();
+      for (let k = v0; k < v0 + SPAN; k++) {
+        const lv = sc.flags[k] & bit ? top + 3 : top + h; const xl = x(k) - pw / SPAN / 2;
+        if (k === v0) g.moveTo(xl, lv); else g.lineTo(xl, lv);
+        g.lineTo(xl + pw / SPAN, lv);
+      }
+      g.stroke();
+    } else if (L.key === 'clk') {
+      for (let k = v0; k < v0 + SPAN; k++) {
+        const v = sc.clk[k], bh = v / 34 * h;
+        g.fillStyle = v < C.clk_min ? COL.orange : col;
+        g.fillRect(x(k) - pw / SPAN * 0.35, top + h - bh, Math.max(1, pw / SPAN * 0.7), bh);
+      }
+    } else if (L.key === 'bus') {
+      const rows = [['UART', 4 | 8], ['SPI', 16], ['I2C', 32], ['RST', 1 | 2]];
+      rows.forEach(([nm, bits], r) => {
+        const yy = top + 7 + r * 13;
+        g.fillStyle = COL.muted; g.font = '10px system-ui'; g.textAlign = 'right'; g.fillText(nm, LEFT - 6, yy + 3); g.textAlign = 'left';
+        for (let k = v0; k < v0 + SPAN; k++) if (sc.flags[k] & bits) {
+          g.fillStyle = nm === 'RST' ? COL.ink : col;
+          g.fillRect(x(k) - 2, yy - 4, 4, 9);
+          if (nm === 'RST' && sc.flags[k] & 2) { g.fillStyle = COL.ink; g.fillText('WDT', x(k) + 4, yy + 3); }
+        }
+      });
+    } else if (L.key === 'det') {
+      C.detector_names.forEach((nm, r) => {
+        const yy = top + 6 + r * 13;
+        g.fillStyle = COL.muted; g.font = '10px system-ui'; g.textAlign = 'right'; g.fillText(nm.replace('_', ' '), LEFT - 6, yy + 4); g.textAlign = 'left';
+        g.strokeStyle = COL.soft; g.beginPath(); g.moveTo(LEFT, yy + 2); g.lineTo(W - 8, yy + 2); g.stroke();
+        g.fillStyle = col;
+        for (let k = v0; k < v0 + SPAN; k++) if (sc.mask[k] & (1 << r)) g.fillRect(x(k) - pw / SPAN / 2, yy - 2, pw / SPAN + 0.5, 8);
+      });
+    }
+    y += L.h;
+  }
+  // triggers and cursor
+  for (const k of sc.trigTicks) if (k >= v0 && k < v0 + SPAN) {
+    g.strokeStyle = COL.orange; g.lineWidth = 1; g.setLineDash([2, 2]);
+    g.beginPath(); g.moveTo(x(k), 0); g.lineTo(x(k), H - 14); g.stroke(); g.setLineDash([]);
+  }
+  g.strokeStyle = COL.ink; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(x(t), 0); g.lineTo(x(t), H - 14); g.stroke();
+}
+
+/* ---------- overview ---------- */
+const ov = document.getElementById('overview');
+function drawOverview() {
+  const [g, W, H] = fit(ov);
+  g.clearRect(0, 0, W, H);
+  const pw = W - LEFT - 8, x = k => LEFT + k * pw / N;
+  g.fillStyle = COL.soft; g.fillRect(LEFT, 0, pw, H - 14);
+  g.fillStyle = COL.ink; g.font = '12px system-ui'; g.fillText('Whole run', 6, 14);
+  g.fillStyle = COL.muted; g.font = '11px system-ui'; g.fillText('click to seek', 6, 29);
+  let row = 0;
+  for (const [lab, [a, b]] of Object.entries(sc.windows)) {
+    g.fillStyle = FAULT_COL[lab] || COL.ink; g.globalAlpha = 0.85;
+    g.fillRect(x(a), 4 + row * 9, Math.max(2, x(b) - x(a)), 7); g.globalAlpha = 1; row++;
+  }
+  for (const [lab, k] of Object.entries(sc.onsets)) if (!(lab in sc.windows)) {
+    g.fillStyle = FAULT_COL[lab] || COL.ink; g.fillRect(x(k) - 1, 4 + row * 9, 3, 7); row++;
+  }
+  for (const [k, w] of sc.resets) { g.fillStyle = COL.ink; g.fillRect(x(k) - 1, 2, 2, H - 18); }
+  g.fillStyle = COL.orange;
+  for (const k of sc.trigTicks) g.fillRect(x(k) - 0.5, H - 22, 1.5, 7);
+  if (sc.window) { g.strokeStyle = COL.orange; g.lineWidth = 2; g.strokeRect(x(sc.window[0]), 1, x(sc.window[1]) - x(sc.window[0]), H - 16); }
+  const v0 = viewStart();
+  g.strokeStyle = COL.muted; g.lineWidth = 1; g.strokeRect(x(v0), 0.5, x(v0 + SPAN) - x(v0), H - 15);
+  g.fillStyle = COL.ink; g.fillRect(x(t) - 1, 0, 2, H - 14);
+  g.fillStyle = COL.muted; g.font = '10.5px system-ui';
+  for (let k = 0; k <= N; k += 128) g.fillText(k, Math.min(x(k) - 6, W - 30), H - 2);
+}
+function seekFromEvent(e) {
+  const r = ov.getBoundingClientRect(), pw = r.width - LEFT - 8;
+  t = Math.max(0, Math.min(N - 1, Math.round((e.clientX - r.left - LEFT) / pw * N)));
+  draw();
+}
+ov.addEventListener('mousedown', e => { seekFromEvent(e); const mv = ev => seekFromEvent(ev);
+  window.addEventListener('mousemove', mv); window.addEventListener('mouseup', () => window.removeEventListener('mousemove', mv), { once: true }); });
+
+/* hover tooltip on the scope */
+const tip = document.getElementById('tip');
+scope.addEventListener('mousemove', e => {
+  const r = scope.getBoundingClientRect(), pw = r.width - LEFT - 8;
+  const k = viewStart() + Math.floor((e.clientX - r.left - LEFT) / pw * SPAN);
+  if (k < 0 || k >= N || e.clientX - r.left < LEFT) { tip.style.display = 'none'; return; }
+  const f = sc.flags[k], names = C.flag_names.filter((_, i) => f & (1 << i) && i < 6);
+  const det = C.detector_names.filter((_, i) => sc.mask[k] & (1 << i));
+  tip.textContent = `t = ${k} ms\nsupply ${volts(sc.adc[k]).toFixed(3)} V (code ${sc.adc[k]})\nclock ${sc.clk[k]} edges\n` +
+    `flags ${names.length ? names.join(' ') : '-'}\ndetectors ${det.length ? det.join(' ') : '-'}\nrecorder ${STATES[sc.state[k]]}`;
+  tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 12) + 'px';
+});
+scope.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+scope.addEventListener('click', e => {
+  const r = scope.getBoundingClientRect(), pw = r.width - LEFT - 8;
+  const k = viewStart() + Math.floor((e.clientX - r.left - LEFT) / pw * SPAN);
+  if (k >= 0 && k < N) { t = k; draw(); }
+});
+
+/* ---------- recorder panel ---------- */
+function drawRecorder() {
+  const st = sc.state[t];
+  document.getElementById('fsm').innerHTML = STATES.map((s, i) =>
+    `<span class="st ${i === st ? 'on' : ''}">${s.charAt(0) + s.slice(1).toLowerCase()}</span>` +
+    (i < 2 ? '<span class="arrow">&rarr;</span>' : '')).join('') +
+    '<span class="arrow" title="benign window: re-arm">&#8634; re-arm if benign</span>';
+  const [h0, h1] = heldRange(t);
+  const used = Math.min(CAP, h1 - h0 + 1);
+  const svg = document.getElementById('ring');
+  let out = '';
+  const cx = 120, cy = 120, R = 96;
+  for (let j = 0; j < CAP; j++) {
+    const a = (j / CAP) * 2 * Math.PI - Math.PI / 2;
+    // newest tick <= h1 written to slot j (slot = tick mod 64 while armed)
+    let u = h1 - (((h1 - j) % CAP) + CAP) % CAP;
+    const filled = u >= h0 && u >= 0;
+    let fill = COL.soft, stroke = COL.rule;
+    if (filled) { fill = sc.mask[u] ? COL.ch6 : '#9aa5b1'; stroke = fill; }
+    if (filled && sc.trigger_tick !== null && st > 0 && u === sc.trigger_tick) { fill = COL.orange; stroke = COL.orange; }
+    const x1 = cx + Math.cos(a) * R, y1 = cy + Math.sin(a) * R;
+    out += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4.6" fill="${fill}" stroke="${stroke}"><title>slot ${j}${filled ? ', t=' + u + ' ms' : ', empty'}</title></circle>`;
+  }
+  const headSlot = st === 2 ? (sc.freeze + 1) % CAP : (t + 1) % CAP;
+  const ha = (headSlot / CAP) * 2 * Math.PI - Math.PI / 2;
+  const px = r => (cx + Math.cos(ha) * r).toFixed(1), py = r => (cy + Math.sin(ha) * r).toFixed(1);
+  out += `<line x1="${px(52)}" y1="${py(52)}" x2="${px(R - 11)}" y2="${py(R - 11)}" stroke="${COL.ink}" stroke-width="2"/>`;
+  out += `<circle cx="${px(R - 11)}" cy="${py(R - 11)}" r="2.5" fill="${COL.ink}"/>`;
+  out += `<text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="14" fill="${COL.ink}" font-weight="600">${STATES[st].charAt(0) + STATES[st].slice(1).toLowerCase()}</text>`;
+  out += `<text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11" fill="${COL.muted}">${used} / ${CAP} slots</text>`;
+  svg.innerHTML = out;
+  const trig = sc.state.filter((v, k) => k <= t && v === 1 && (k === 0 || sc.state[k - 1] === 0)).length;
+  const re = sc.rearmTicks.filter(k => k <= t).length;
+  const postLeft = st === 1 ? (CAP - C.pre - 1) - (t - lastTriggerBefore(t)) : '-';
+  document.getElementById('recstats').innerHTML =
+    `<span>Held</span><b>${used} of ${CAP} samples (${used * 8} B)</b>` +
+    `<span>Captures started</span><b>${trig}</b>` +
+    `<span>Re-armed (benign)</span><b>${re}</b>` +
+    `<span>Post samples left</span><b>${postLeft}</b>` +
+    `<span style="grid-column:1/-1;color:${COL.muted};font-size:12px">Grey dot: normal sample. Violet: a detector was active. Orange: the sample that started the capture.</span>`;
+}
+function lastTriggerBefore(k) { let best = -1; for (const x of sc.trigTicks) if (x <= k && sc.state[x] === 1) best = x; return best; }
+
+/* ---------- registers ---------- */
+function bitCells(value, width, names, hotMask = 0, narrow = false) {
+  let s = '';
+  for (let i = width - 1; i >= 0; i--) {
+    const one = (value >> i) & 1, hot = one && (hotMask >> i) & 1;
+    s += `<span class="bit ${narrow ? 'narrow' : ''} ${hot ? 'hot' : one ? 'one' : ''}">${one}${names ? `<small>${names[i]}</small>` : ''}</span>`;
+  }
+  return `<div class="bits">${s}</div>`;
+}
+function reg(title, right, body) { return `<div class="reg"><div class="name"><span>${title}</span><code>${right}</code></div>${body}</div>`; }
+
+function drawRegs() {
+  const f = sc.flags[t], m = sc.mask[t], prev = t > 0 ? sc.mask[t - 1] : 0, rise = m & ~prev & 0x7f;
+  const short = ['RST', 'WDT', 'FE', 'PE', 'SPI', 'NAK', 'HB', 'GPIO'];
+  const dshort = ['RST', 'COM', 'LOV', 'CLK', 'HBT', 'GLT', 'TIM'];
+  // SR latches of the periodic baseline: OR of event flags since the last read (every 16 ms)
+  let latched = 0;
+  for (let k = t - (t % 16); k <= t; k++) latched |= sc.flags[k] & 0x3f;
+  const lowv = (m & 4) ? 1 : 0;
+  let html = '';
+  html += reg('Sample flags byte', '0x' + f.toString(16).padStart(2, '0').toUpperCase(), bitCells(f, 8, short, 0x3f));
+  html += reg('Detector levels', 'mask', bitCells(m, 7, dshort));
+  html += reg('Previous levels (D flip-flops)', 'prev', bitCells(prev, 7, dshort));
+  html += reg('Rising edges = levels AND NOT previous', 'rise', bitCells(rise, 7, dshort, 0x7f));
+  html += reg('Trigger = OR(rise AND enable)', sc.trig[t] ? '1, capture starts' : '0', '');
+  html += reg('ADC supply code (12-bit)', volts(sc.adc[t]).toFixed(3) + ' V', bitCells(sc.adc[t], 12, null, 0, true));
+  html += reg('Clock edges this ms (6-bit synchronous counter)', sc.clk[t] + (sc.clk[t] < C.clk_min ? ' (low)' : ''), bitCells(sc.clk[t] & 63, 6, null, 0, true));
+  html += reg('Heartbeat timeout counter', `${sc.since[t]} / ${C.hb_timeout} ms`,
+    `<div class="meter"><div style="width:${Math.min(100, sc.since[t] / C.hb_timeout * 100)}%"></div></div>`);
+  html += reg('SR latches, periodic baseline (cleared every 16 ms)', 'latched', bitCells(latched, 6, short.slice(0, 6)));
+  const g1 = t > 0 ? (sc.flags[t - 1] >> 7) & 1 : 0, g2 = t > 1 ? (sc.flags[t - 2] >> 7) & 1 : 0;
+  html += `<div class="ff"><span>Heartbeat T flip-flop Q</span><span>${(f >> 6) & 1}</span>` +
+    `<span>Comparator latch (trip 3.00 V, release 3.05 V)</span><span>${lowv}</span>` +
+    `<span>GPIO synchroniser FF1 / FF2</span><span>${g1} / ${g2}</span>` +
+    `<span>GPIO pulse-width counter</span><span>${sc.high[t]} ms</span></div>`;
+  document.getElementById('regs').innerHTML = html;
+}
+
+/* ---------- bus ---------- */
+function drawBus() {
+  const u = sc.uart.filter(x => x.t <= t).slice(-5).reverse();
+  const s = sc.spi.filter(x => x.t <= t).slice(-4).reverse();
+  const i = sc.i2c.filter(x => x.t <= t).slice(-4).reverse();
+  const hex = v => v === null ? '--' : v.toString(16).padStart(2, '0').toUpperCase();
+  let h = '<div><h3>UART frames (start, d0-d7, even parity, stop)</h3><table><tr><th>t</th><th>bits on the wire</th><th>sent</th><th>got</th><th>check</th></tr>';
+  for (const f of u) {
+    const clean = [0, ...Array.from({ length: 8 }, (_, k) => (f.tx >> k) & 1)];
+    clean.push(clean.slice(1).reduce((a, b) => a ^ b, 0)); clean.push(1);
+    const bits = f.bits.map((b, k) => `<b class="${b !== clean[k] ? 'err' : (k === 0 || k >= 9) ? 'ctl' : ''}">${b}</b>`).join('');
+    const chk = f.fe ? '<span class="no">framing</span>' : f.pe ? '<span class="no">parity</span>' : '<span class="ok">ok</span>';
+    h += `<tr><td>${f.t}</td><td><span class="frame">${bits}</span></td><td class="mono">${hex(f.tx)}</td><td class="mono">${hex(f.rx)}</td><td>${chk}</td></tr>`;
+  }
+  h += '</table></div><div><h3>SPI transactions (3 data bytes + CRC-8)</h3><table><tr><th>t</th><th>sent</th><th>received</th><th>CRC</th></tr>';
+  for (const f of s) h += `<tr><td>${f.t}</td><td class="mono">${f.tx.map(hex).join(' ')}</td><td class="mono">${f.rx.map((b, k) => b !== f.tx[k] ? `<span class="no">${hex(b)}</span>` : hex(b)).join(' ')}</td><td>${f.ok ? '<span class="ok">match</span>' : '<span class="no">mismatch</span>'}</td></tr>`;
+  h += '</table></div><div><h3>I2C address phase (0x48, write)</h3><table><tr><th>t</th><th>SDA bits + ACK slot</th><th>slave</th></tr>';
+  for (const f of i) h += `<tr><td>${f.t}</td><td><span class="frame">${f.bits.map((b, k) => `<b class="${k === 8 ? (b ? 'err' : 'ctl') : ''}">${b}</b>`).join('')}</span></td><td>${f.ack ? '<span class="ok">ACK</span>' : '<span class="no">NACK</span>'}</td></tr>`;
+  h += '</table></div>';
+  if (!u.length && !s.length && !i.length) h = '<p class="note">No traffic yet.</p>';
+  document.getElementById('bus').innerHTML = h;
+}
+
+/* ---------- diagnosis ---------- */
+function renderDiag() {
+  const truth = sc.labels.length ? sc.labels.map(l => `<span class="chip">${nice(l)}</span>`).join('') : '<span class="chip">no fault (healthy)</span>';
+  let h = `<div class="truth">Ground truth: ${truth}</div><table><tr><th>Method</th><th>RAM</th><th>Verdict</th><th></th></tr>`;
+  const order = ['event_triggered', 'continuous', 'periodic_latched', 'event_only', 'periodic_raw'];
+  for (const m of order) {
+    const v = sc.verdicts[m];
+    let chips = v.labels.length ? v.labels.map(l => `<span class="chip ${sc.labels.includes(l) ? 'hit' : 'wrong'}" title="${sc.labels.includes(l) ? 'correct' : 'not in the ground truth'}">${nice(l)}</span>`).join('') : '<span class="chip">no fault observed</span>';
+    chips += sc.labels.filter(l => !v.labels.includes(l)).map(l => `<span class="chip missed" title="present but not found">missed: ${nice(l)}</span>`).join('');
+    h += `<tr><td>${D.method_labels[m]}</td><td>${v.alloc.toLocaleString()} B</td><td>${chips}</td><td>${v.correct ? '<span class="ok">right</span>' : '<span class="no">wrong</span>'}</td></tr>`;
+  }
+  h += '</table>';
+  const ev = sc.verdicts.event_triggered.evidence;
+  h += `<h3>Why the proposed recorder concluded that</h3><ul class="evidence">${ev.map(e => `<li>${e}</li>`).join('')}</ul>`;
+  h += `<p class="note">Kept window: ${sc.window ? `${sc.window[0]}&ndash;${sc.window[1]} ms, trigger at ${sc.trigger_tick} ms` : 'none (recorder was armed at the end)'}. ` +
+       `Triggers: ${sc.triggers}, re-armed as benign: ${sc.rearms}.</p>`;
+  document.getElementById('diag').innerHTML = h;
+}
+
+/* ---------- results ---------- */
+function renderResults() {
+  const R = D.results;
+  if (!R) { document.getElementById('ressub').textContent = 'Run python -m embedtrace.experiments to fill this in.'; return; }
+  const n = R.config.trials_per_class * R.config.classes.length;
+  document.getElementById('ressub').textContent =
+    `${n.toLocaleString()} synthetic runs on test seeds ${R.config.seed_start}+, 64-sample budget, nominal noise. Simulated only.`;
+  const order = ['continuous', 'event_triggered', 'periodic_latched', 'event_only', 'periodic_raw'];
+  const pct = v => (v * 100).toFixed(1) + '%';
+  let h = '<table><tr><th>Method</th><th>Exact match (95% CI)</th><th>Macro F1</th><th>Faults detected</th><th>False alarms</th><th>RAM</th><th>McNemar p vs proposed</th></tr>';
+  for (const m of order) {
+    const s = R.main[m], mc = R.mcnemar[m];
+    h += `<tr><td>${D.method_labels[m]}</td><td>${pct(s.exact_match)} (${pct(s.exact_ci[0])}&ndash;${pct(s.exact_ci[1])})</td>` +
+      `<td>${s.macro_f1.toFixed(3)}</td><td>${pct(s.detection_rate)}</td><td>${pct(s.false_alarm_rate)}</td>` +
+      `<td>${s.bytes_allocated.toLocaleString()} B</td><td>${mc ? (mc.p_value < 1e-6 ? '&lt; 1e-6' : mc.p_value.toFixed(4)) : '&ndash;'}</td></tr>`;
+  }
+  document.getElementById('restable').innerHTML = h + '</table>';
+}
+
+/* ---------- loop ---------- */
+function draw() {
+  document.getElementById('clock').textContent = `t = ${t} ms`;
+  drawScope(); drawOverview(); drawRecorder(); drawRegs(); drawBus();
+}
+function frame(ts) {
+  if (!playing) return;
+  const dt = lastTs ? (ts - lastTs) / 1000 : 0; lastTs = ts;
+  acc += dt * +document.getElementById('speed').value;
+  const steps = Math.floor(acc); acc -= steps;
+  if (steps) { t = Math.min(N - 1, t + steps); draw(); }
+  if (t >= N - 1) { setPlaying(false); return; }
+  requestAnimationFrame(frame);
+}
+function setPlaying(p) {
+  playing = p; document.getElementById('play').textContent = p ? 'Pause' : 'Play';
+  if (p) { if (t >= N - 1) t = 0; lastTs = 0; acc = 0; requestAnimationFrame(frame); }
+}
+document.getElementById('play').onclick = () => setPlaying(!playing);
+document.getElementById('back').onclick = () => { t = Math.max(0, t - 1); draw(); };
+document.getElementById('fwd').onclick = () => { t = Math.min(N - 1, t + 1); draw(); };
+document.getElementById('jump').onclick = () => { if (sc.trigger_tick !== null) { t = sc.trigger_tick; draw(); } };
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+  if (e.key === 'ArrowLeft') { t = Math.max(0, t - (e.shiftKey ? 10 : 1)); draw(); }
+  if (e.key === 'ArrowRight') { t = Math.min(N - 1, t + (e.shiftKey ? 10 : 1)); draw(); }
+});
+window.addEventListener('resize', draw);
+
+document.getElementById('legend').innerHTML = [
+  ['ch1', 'supply (ADC)'], ['ch2', 'heartbeat pin'], ['ch3', 'data-ready pin'], ['ch4', 'clock edges per ms'],
+  ['ch5', 'bus error flags'], ['ch6', 'detector levels'], ['orange', 'trigger, frozen window, low-clock bars'],
+].map(([c, l]) => `<span><i style="background:${COL[c]}"></i>${l}</span>`).join('') +
+  '<span>Space: play/pause. Arrow keys: step (Shift for 10 ms).</span>';
+
+renderResults();
+load(1);
+sel.value = 1;
+</script>
+</body>
+</html>

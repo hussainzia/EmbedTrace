@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.exe
+*.o
+firmware/build/
+firmware/port/stm32f4/build/

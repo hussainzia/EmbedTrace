@@ -1,0 +1,48 @@
+{
+  "trials_per_class": 200,
+  "seed": 1000,
+  "budget": 64,
+  "miss_every": 0,
+  "methods": [
+    {
+      "method": "periodic",
+      "trials": 1600,
+      "fault_recall": 0.11,
+      "healthy_false_alarm": 0.0,
+      "known_cause_accuracy": 0.055,
+      "exact_label_accuracy": 0.18,
+      "mean_samples": 64.0,
+      "max_samples": 64
+    },
+    {
+      "method": "event_only",
+      "trials": 1600,
+      "fault_recall": 1.0,
+      "healthy_false_alarm": 0.0,
+      "known_cause_accuracy": 0.5,
+      "exact_label_accuracy": 0.625,
+      "mean_samples": 0.875,
+      "max_samples": 1
+    },
+    {
+      "method": "triggered",
+      "trials": 1600,
+      "fault_recall": 1.0,
+      "healthy_false_alarm": 0.0,
+      "known_cause_accuracy": 1.0,
+      "exact_label_accuracy": 1.0,
+      "mean_samples": 59.125,
+      "max_samples": 64
+    },
+    {
+      "method": "full_trace",
+      "trials": 1600,
+      "fault_recall": 1.0,
+      "healthy_false_alarm": 0.0,
+      "known_cause_accuracy": 1.0,
+      "exact_label_accuracy": 1.0,
+      "mean_samples": 512.0,
+      "max_samples": 512
+    }
+  ]
+}
