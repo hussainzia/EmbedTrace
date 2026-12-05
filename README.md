@@ -6,7 +6,7 @@ A black box recorder for small embedded systems. It keeps a 64-sample window aro
 
 ![EmbedTrace dashboard replaying a firmware stall](docs/images/dashboard.png)
 
-> **Status:** every result below is from simulation. The C firmware is tested on a host and cross-compiles for an STM32F401, but it has not been run on a board yet.
+> **Status:** every result below is from simulation. The C firmware is tested on a host, cross-compiles for an STM32F401 and boots in QEMU (an emulated STM32F405), but it has not been run on a real board yet.
 
 ## Results (synthetic, held-out test seeds)
 
@@ -44,8 +44,8 @@ The full write-up is in [docs/report.md](docs/report.md): literature review, res
 | Explainable rule-based diagnosis that cites its evidence | Multiple snapshots per run |
 | Experiments with sweeps, Wilson intervals and McNemar tests | Persistence across power loss (flash or FRAM) |
 | CRC-16 dump framing and a noisy-link experiment | |
-| C library: 41 Python tests, C unit tests, ASan/UBSan, Python↔C cross-check | |
-| Register-level STM32F401 observer (compiles and links: 2.5 KB flash, 1.6 KB RAM) | |
+| C library: 42 Python tests, C unit tests, ASan/UBSan, Python↔C cross-check | |
+| Register-level STM32F401 observer (2.5 KB flash, 1.6 KB RAM), booted in QEMU in CI; its dump decodes with valid CRCs | |
 | Offline interactive dashboard | |
 
 ## Quick start
@@ -53,11 +53,22 @@ The full write-up is in [docs/report.md](docs/report.md): literature review, res
 ```bash
 pip install -r requirements.txt
 make -C firmware test replay                # C unit tests + replay tool
-python -m unittest discover -s tests        # 41 tests, including the C cross-check
+python -m unittest discover -s tests        # 42 tests, including the C cross-check and QEMU boot
 python -m embedtrace.experiments            # full experiment, about 2 minutes
 python -m embedtrace.plots                  # figures in results/v2/figures
 python -m embedtrace.dashboard_export       # data for the dashboard
 ```
+
+To boot the observer in an emulator and decode its dump (needs `qemu-system-arm`):
+
+```bash
+make -C firmware stm32
+timeout 4 qemu-system-arm -M netduinoplus2 -nographic -monitor none \
+  -kernel firmware/port/stm32f4/build/embedtrace_observer.elf -serial null -serial file:dump.bin
+python -m embedtrace.decode dump.bin
+```
+
+Running it in QEMU found two firmware bugs, both now fixed: an ADC wait with no timeout, and a tick interrupt started before the recorder was initialised. Details are in section 11.11 of the report.
 
 To use the dashboard, open `dashboard/index.html` in a browser. It works offline with no server. To cross-compile the observer, run `make -C firmware stm32` (needs `arm-none-eabi-gcc`).
 
@@ -115,7 +126,7 @@ docs/                report.md, hardware.md, v1 research note, images
 - **One snapshot per run.** A second fault after the freeze is lost.
 - **Hand-set thresholds.** They were chosen on the development seeds.
 - **Bus errors in observer mode** depend on the target reporting them.
-- **The STM32 port is compile-checked only.** The host timings are not MCU timings.
+- **The STM32 port has only run in an emulator (QEMU).** The emulator has no real analog or clock inputs, and the host timings are not MCU timings.
 
 ## History
 

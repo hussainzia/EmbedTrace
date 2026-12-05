@@ -2,7 +2,7 @@
 
 Technical report, version 2. Hussain Zia.
 
-Everything in the results sections comes from simulation. No measurement in this report was taken on hardware. The STM32 observer firmware compiles and links, but it has not been flashed to a board.
+Everything in the results sections comes from simulation. No measurement in this report was taken on hardware. The STM32 observer firmware compiles, links and runs in the QEMU emulator, but it has not been flashed to a real board.
 
 ## 1. Abstract
 
@@ -385,7 +385,7 @@ The ring's unknown_reset precision is only 0.84. Of its 95 false unknown_reset v
 
 | Buffer (samples) | 8 | 16 | 32 | 64 | 128 | 256 |
 |---|---|---|---|---|---|---|
-| Ring exact match | 37.5 % | 50.0 % | 62.8 % | 87.6 % | 91.1 % | 91.3 % |
+| Ring exact match | 37.5 % | 50.0 % | 72.2 % | 87.6 % | 91.1 % | 91.3 % |
 
 Below 32 samples the event-only log beats the ring, because a short window cannot hold two errors of a slow bus. Above 128 samples the gain flattens out.
 
@@ -469,7 +469,22 @@ Memory, from `sizeof` and `arm-none-eabi-size`:
 - detector state: 12 B;
 - persist copy: 524 B.
 
-The whole observer image is 2,492 B of flash and 1,600 B of RAM, plus a 524 B `.noinit` section.
+The whole observer image is about 2.5 KB of flash and 1.6 KB of RAM, plus a 524 B `.noinit` section.
+
+### 11.11 The observer image in an emulator
+
+The STM32 image was booted in QEMU's `netduinoplus2` machine, an STM32F405 with the same RCC, ADC1, TIM2, EXTI and USART2 register map as the F401. The output of USART2 was captured and decoded with `python -m embedtrace.decode`.
+
+The first runs found two real firmware bugs:
+
+1. **`adc_read()` could hang the ISR.** It waited for the end-of-conversion flag with no timeout. QEMU's ADC model never sets that flag, so the ISR hung on its first call. On a board, a misconfigured or faulty ADC would do the same, and the observer would stop recording. The wait is now bounded at 2,000 polls, and timeouts are counted.
+2. **The tick interrupt started before initialisation.** SysTick was enabled inside `setup()`, before `main()` initialised the detector and recorder. The ISR ran on uninitialised state. The heartbeat trigger fired at tick 21, and the later `et_rec_init()` wiped it. The heartbeat stayed low, so no new edge ever came, and the recorder never fired again. SysTick is now started last.
+
+After both fixes, the emulated observer sent 592 bytes: 16 frames with valid CRC-16, one 64-sample window (ticks 5–68 ms, trigger at 21 ms, 16 samples before it). The emulator models no external inputs, so the heartbeat pin reads 0. The first diagnosis said "no fault observed", which exposed a gap in the stall rule: a window that starts inside a stall has no last toggle to measure from. The rule now also counts a contiguous stretch of at least 20 ms with no toggle and no reset. The dump is then diagnosed as a firmware stall, which is correct for a silent heartbeat.
+
+This fix changed one result: the 32-sample buffer point rose from 62.8 % to 72.2 %. All other reported numbers were unchanged when the full experiment was re-run.
+
+This test runs in CI (`tests/test_qemu.py`). It shows that the firmware boots, the ISR runs, the recorder freezes a correctly laid-out window and the frames arrive intact. It does not exercise real analog or clock inputs, so it is not a substitute for a board.
 
 ## 12. Comparison with existing approaches
 
@@ -491,7 +506,7 @@ The tools are complementary. A real product would want a core dump for software 
 - **One snapshot per run.** A second fault after the window has frozen is lost. That is the main reason simultaneous faults score 43 %.
 - **Diagnosis is rule-based with hand-set thresholds.** Thresholds such as 2 errors in 8 transactions were chosen on the development seeds, not learned from data.
 - **Bus errors are not observed directly.** Observer mode assumes the target reports its own bus errors and reset cause. A target that has locked up cannot report anything; only the heartbeat and watchdog flags cover that case.
-- **The STM32 port is unverified.** It is compile- and link-checked only. Register addresses follow RM0090, but pin choices, ADC timing (about 12 µs of blocking in the ISR), the NRST sense circuit and USART baud error have not been measured.
+- **The STM32 port has only run in an emulator.** It is compiled, linked and booted in QEMU (section 11.11), but not on a real board. Register addresses follow RM0090, but pin choices, ADC timing (about 12 µs of blocking in the ISR), the NRST sense circuit and USART baud error have not been measured.
 - **Warm resets only.** `.noinit` persistence keeps a snapshot across a warm reset of the observer, not across power loss.
 - **Host timings.** The cost numbers come from a host machine.
 

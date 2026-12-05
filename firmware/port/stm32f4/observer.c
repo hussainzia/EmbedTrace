@@ -85,18 +85,38 @@ static void setup(void)
     IWDG_RLR = 250u;
     IWDG_KR = 0xCCCCu;
 
-    /* 1 kHz SysTick */
+}
+
+/* Started last, after the detector and recorder are initialised. Starting
+ * it inside setup() let the ISR run on uninitialised state, and a trigger
+ * that fired before et_rec_init() was wiped (found when running this image
+ * in QEMU). */
+static void start_sampling(void)
+{
     SYST_RVR = CPU_HZ / 1000u - 1u;
     SYST_CVR = 0;
     SYST_CSR = 7u;                                   /* core clock, IRQ, enable */
 }
 
+/* Bounded wait: an ISR must never spin forever. A conversion takes about
+ * 12 us; 2000 polls is far longer. On a timeout the previous reading is
+ * reused and counted, so a dead ADC shows up instead of freezing the
+ * observer. (Found by running this image in QEMU, whose ADC model never
+ * sets EOC.) */
+static uint16_t last_adc = 4095u;
+static volatile uint32_t adc_timeouts;
+
 static uint16_t adc_read(void)
 {
     ADC1_CR2 |= ADC_CR2_SWSTART;
-    while (!(ADC1_SR & ADC_SR_EOC)) {
+    for (uint32_t i = 0; i < 2000u; ++i) {
+        if (ADC1_SR & ADC_SR_EOC) {
+            last_adc = (uint16_t)(ADC1_DR & 0xFFFu);
+            return last_adc;
+        }
     }
-    return (uint16_t)(ADC1_DR & 0xFFFu);
+    ++adc_timeouts;
+    return last_adc;
 }
 
 /* ---- 1 kHz sampling tick ---------------------------------------------- */
@@ -172,6 +192,7 @@ int main(void)
         }
     }
     et_persist_clear(&saved);
+    start_sampling();
 
     for (;;) {
         IWDG_KR = 0xAAAAu;
