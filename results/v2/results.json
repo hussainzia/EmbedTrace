@@ -837,16 +837,16 @@
         },
         "event_triggered": {
           "trials": 2200,
-          "exact_match": 0.6281818181818182,
+          "exact_match": 0.7222727272727273,
           "exact_ci": [
-            0.6077793395960468,
-            0.6481374195757558
+            0.7031819441317491,
+            0.7405886063470148
           ],
-          "detection_rate": 0.7055,
+          "detection_rate": 0.818,
           "false_alarm_rate": 0.0,
           "macro_precision": 0.8511184451778511,
-          "macro_recall": 0.6149063335867697,
-          "macro_f1": 0.6578185173220676,
+          "macro_recall": 0.716393647672509,
+          "macro_f1": 0.75958898285183,
           "bytes_allocated": 256,
           "bytes_used_mean": 199.95272727272726,
           "latency_median": 9,
@@ -2658,5 +2658,5 @@
       }
     }
   },
-  "runtime_s": 123.5
+  "runtime_s": 126.7
 }

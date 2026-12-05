@@ -118,6 +118,12 @@ def diagnose(samples, k=1):
             prev = hb
         if last is not None and not after_reset(last):
             gaps.append((last, run[-1].tick - last, False))
+        # a window that starts in the middle of a stall has no toggle at all
+        toggled = any((a.flags ^ b.flags) & m.HB for a, b in zip(run, run[1:]))
+        has_reset = any(s.flags & m.RESET for s in run)
+        if not toggled and not has_reset and not after_reset(run[0].tick) \
+                and run[-1].tick - run[0].tick >= m.HB_TIMEOUT:
+            gaps.append((run[0].tick, run[-1].tick - run[0].tick, False))
     if not m.hb_observable(k):          # aliased: heartbeat timing is meaningless
         gaps, intervals = [], []
         ev.append(('none', f'heartbeat rules skipped: {1000 // k} Hz sampling is below '
