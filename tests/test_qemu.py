@@ -10,6 +10,7 @@ the external clock input or the GPIO pins, so the inputs are constant
 import shutil
 import subprocess
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -31,13 +32,19 @@ class TestQemu(unittest.TestCase):
     def test_observer_dumps_a_valid_window(self):
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / 'uart2.bin'
+            proc = subprocess.Popen(['qemu-system-arm', '-M', 'netduinoplus2', '-nographic', '-monitor', 'none',
+                                     '-kernel', str(ELF), '-serial', 'null', '-serial', f'file:{out}'],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             try:
-                subprocess.run(['qemu-system-arm', '-M', 'netduinoplus2', '-nographic', '-monitor', 'none',
-                                '-kernel', str(ELF), '-serial', 'null', '-serial', f'file:{out}'],
-                               timeout=4, capture_output=True)
-            except subprocess.TimeoutExpired:
-                pass
-            data = out.read_bytes()
+                deadline = time.time() + 30          # CI runners can be slow
+                while time.time() < deadline:
+                    if out.exists() and out.stat().st_size >= 16 * 37:
+                        break
+                    time.sleep(0.2)
+            finally:
+                proc.terminate()
+                proc.wait(timeout=10)
+            data = out.read_bytes() if out.exists() else b''
         frames, rejected = split_frames(data)
         self.assertGreaterEqual(len(frames), 16)
         self.assertEqual(rejected, 0)
