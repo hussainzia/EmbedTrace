@@ -5,3 +5,9 @@ __pycache__/
 *.o
 firmware/build/
 firmware/port/stm32f4/build/
+
+# Secrets: never commit
+.env
+secrets.h
+*.pem
+*.key
