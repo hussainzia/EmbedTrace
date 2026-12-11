@@ -98,18 +98,27 @@ static void start_sampling(void)
     SYST_CSR = 7u;                                   /* core clock, IRQ, enable */
 }
 
-/* Bounded wait: an ISR must never spin forever. A conversion takes about
- * 12 us; 2000 polls is far longer. On a timeout the previous reading is
- * reused and counted, so a dead ADC shows up instead of freezing the
- * observer. (Found by running this image in QEMU, whose ADC model never
- * sets EOC.) */
+/* Bounded wait: an ISR must never spin forever. On a timeout the previous
+ * reading is reused and counted, so a dead ADC shows up instead of freezing
+ * the observer. (Found by running this image in QEMU, whose ADC model never
+ * sets EOC.)
+ *
+ * The bound must also fit the 1 ms tick. A conversion is 96 ADC clocks at
+ * 8 MHz = 12 us = ~192 CPU cycles; one poll of the APB2 status register is
+ * ~6 cycles, so 100 polls (~600 cycles, ~37 us) is about 3x the conversion
+ * time and under 4% of the tick. The old bound of 2000 polls cost about a
+ * whole tick when the ADC never answered: SysTick re-pended before the
+ * handler returned, tail-chained forever and starved main(), so the frozen
+ * window was never dumped (the flaky CI QEMU job). tests/test_qemu.py runs
+ * the image at a fixed instruction rate to keep this in check. */
+#define ADC_POLL_MAX 100u
 static uint16_t last_adc = 4095u;
 static volatile uint32_t adc_timeouts;
 
 static uint16_t adc_read(void)
 {
     ADC1_CR2 |= ADC_CR2_SWSTART;
-    for (uint32_t i = 0; i < 2000u; ++i) {
+    for (uint32_t i = 0; i < ADC_POLL_MAX; ++i) {
         if (ADC1_SR & ADC_SR_EOC) {
             last_adc = (uint16_t)(ADC1_DR & 0xFFFu);
             return last_adc;
