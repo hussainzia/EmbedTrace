@@ -7,6 +7,9 @@ updates:
     open-pull-requests-limit: 5
   - package-ecosystem: "pip"
     directory: "/"
+    # Only raise a minimum version when the current range excludes the new
+    # release; never bump floors just because a newer version exists.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
